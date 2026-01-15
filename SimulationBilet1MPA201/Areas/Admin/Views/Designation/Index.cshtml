@@ -1,0 +1,32 @@
+﻿@model List<DesignationGetVM>
+<div class="container">
+	<div>
+		<a asp-area="Admin" asp-controller="Designation" asp-action="Create" class="btn btn-success">Create</a>
+	</div>
+	<div class="row">
+		<table class="table">
+			<thead>
+				<tr>
+					<th scope="col">Id</th>
+					<th scope="col">Name</th>
+					<th scope="col">Actions</th>
+				</tr>
+			</thead>
+			<tbody>
+				@foreach (var designation in Model)
+				{
+					<tr>
+						<th scope="row">@designation.Id</th>
+						<td>@designation.Name</td>
+						<td>
+							<a asp-area="Admin" asp-controller="Designation" asp-action="Update" asp-route-id="@designation.Id" class="btn btn-warning">Update</a>
+							<a asp-area="Admin" asp-controller="Designation" asp-action="Delete" asp-route-id="@designation.Id" class="btn btn-danger">Delete</a>
+						</td>
+					</tr>
+				}
+
+			</tbody>
+		</table>
+
+	</div>
+</div>
